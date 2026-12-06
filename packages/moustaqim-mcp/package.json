@@ -1,0 +1,21 @@
+{
+  "name": "moustaqim-mcp",
+  "version": "1.0.0",
+  "mcpName": "io.github.sampositif/moustaqim",
+  "description": "MCP server for Islamic prayer times, qibla direction and Hijri date (14,788 cities, offline). By Moustaqim.",
+  "type": "module",
+  "bin": { "moustaqim-mcp": "index.js" },
+  "main": "index.js",
+  "files": ["index.js", "README.md", "LICENSE"],
+  "keywords": ["mcp", "model-context-protocol", "mcp-server", "prayer-times", "salat", "qibla", "hijri", "islam", "muslim", "ramadan"],
+  "homepage": "https://moustaqim.com/heure-priere/",
+  "repository": { "type": "git", "url": "git+https://github.com/sampositif/moustaqim-js.git", "directory": "packages/moustaqim-mcp" },
+  "author": "Moustaqim <contact@moustaqim.com> (https://moustaqim.com)",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "moustaqim": "^1.0.0",
+    "zod": "^3.25.0"
+  }
+}

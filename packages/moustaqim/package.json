@@ -1,0 +1,17 @@
+{
+  "name": "moustaqim",
+  "version": "1.0.0",
+  "description": "Prayer times, qibla direction and Hijri date for 14,788 cities, computed 100% offline. Same engine as moustaqim.com.",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": ["index.js", "index.d.ts", "src/", "data/", "LICENSE", "README.md"],
+  "scripts": { "test": "node test/test.js" },
+  "keywords": ["prayer-times", "salat", "salah", "namaz", "adhan", "azan", "qibla", "hijri", "islamic-calendar", "ramadan", "islam", "muslim", "offline", "horaires-de-priere"],
+  "homepage": "https://moustaqim.com/heure-priere/",
+  "repository": { "type": "git", "url": "git+https://github.com/sampositif/moustaqim-js.git", "directory": "packages/moustaqim" },
+  "bugs": { "url": "https://github.com/sampositif/moustaqim-js/issues" },
+  "author": "Moustaqim <contact@moustaqim.com> (https://moustaqim.com)",
+  "license": "MIT",
+  "engines": { "node": ">=16" },
+  "sideEffects": false
+}

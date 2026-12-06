@@ -1,0 +1,44 @@
+name: Publish npm packages (manual)
+
+# Publie moustaqim puis moustaqim-mcp sur npm, et le .vsix en artefact.
+# Secret requis : NPM_TOKEN (token npm "Automation" ou granulaire, droits publish).
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "moustaqim, moustaqim-mcp ou all"
+        required: true
+        default: all
+        type: choice
+        options: [all, moustaqim, moustaqim-mcp]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm test --workspace packages/moustaqim
+      - name: Publish moustaqim
+        if: inputs.package == 'all' || inputs.package == 'moustaqim'
+        run: npm publish --workspace packages/moustaqim --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish moustaqim-mcp
+        if: inputs.package == 'all' || inputs.package == 'moustaqim-mcp'
+        run: npm publish --workspace packages/moustaqim-mcp --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Build VS Code extension
+        run: npm run package --workspace packages/vscode-moustaqim
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vsix
+          path: packages/vscode-moustaqim/*.vsix

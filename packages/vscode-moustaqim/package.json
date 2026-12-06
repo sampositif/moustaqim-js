@@ -1,0 +1,35 @@
+{
+  "name": "moustaqim-prayer-times",
+  "displayName": "Moustaqim: Prayer Times",
+  "description": "Next Islamic prayer and countdown in the status bar. Prayer times, qibla and Hijri date for 14,788 cities, 100% offline. By Moustaqim.",
+  "version": "1.0.0",
+  "publisher": "moustaqim",
+  "icon": "icon.png",
+  "license": "MIT",
+  "homepage": "https://moustaqim.com/heure-priere/",
+  "repository": { "type": "git", "url": "https://github.com/sampositif/moustaqim-js.git", "directory": "packages/vscode-moustaqim" },
+  "bugs": { "url": "https://github.com/sampositif/moustaqim-js/issues" },
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other"],
+  "keywords": ["prayer times", "salat", "salah", "namaz", "adhan", "qibla", "hijri", "islam", "muslim", "ramadan"],
+  "galleryBanner": { "color": "#1a1712", "theme": "dark" },
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "moustaqim.showTimes", "title": "Moustaqim: Show today's prayer times" },
+      { "command": "moustaqim.setCity", "title": "Moustaqim: Set city" }
+    ],
+    "configuration": {
+      "title": "Moustaqim Prayer Times",
+      "properties": {
+        "moustaqim.city": { "type": "string", "default": "", "description": "City slug (use the \"Moustaqim: Set city\" command)." },
+        "moustaqim.method": { "type": "string", "enum": ["UOIF", "ISNA", "MWL", "MAKKAH", "EGYPT", "KARACHI", "TEHRAN"], "default": "MWL", "description": "Calculation method." },
+        "moustaqim.asr": { "type": "string", "enum": ["standard", "hanafi"], "default": "standard", "description": "Asr juristic method." },
+        "moustaqim.notify": { "type": "boolean", "default": true, "description": "Show a notification at prayer time." }
+      }
+    }
+  },
+  "scripts": { "build": "esbuild extension.js --bundle --platform=node --external:vscode --outfile=dist/extension.js --minify=false", "package": "npm run build && vsce package --no-dependencies" },
+  "devDependencies": { "moustaqim": "^1.0.0", "esbuild": "^0.25.0", "@vscode/vsce": "^3.6.0" }
+}
